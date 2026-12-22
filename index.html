@@ -26,6 +26,52 @@
             if (!file.files.length) return;
             audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
         };
+
+        let audioCtx;
+        let analyzer;
+        let data;
+
+        audio.onplay = () => { // upon playing the song
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+
+                const source = audioCtx.createMediaElementSource(audio);
+                analyzer = audioCtx.createAnalyser();
+
+                source.connect(analyzer); // connect analyzer to the audio 
+                analyzer.connect(audioCtx.destination); // send to your speakers
+
+                analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
+
+                data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
+
+                draw();
+            }
+
+            audioCtx.resume();
+        };
+
+    function draw() { // define a function called 'draw'
+        analyzer.getByteFrequencyData(data);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
+        ctx.fillStyle = "#0bfc03";
+
+        const barWidth = canvas.width / data.length; // define a bar width
+
+        for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
+            const height = data[i];
+            
+            ctx.fillRect(
+                i * barWidth,
+                canvas.height - height,
+                barWidth - 1,
+                height
+            ); // create one bar!
+        }
+        requestAnimationFrame(draw)
+    }
+
     </script>
 </body>
 </html>
