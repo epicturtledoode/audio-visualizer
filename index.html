@@ -2,15 +2,30 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="preload" href="/fonts/IBMPlexSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
     <title>Audio Visualizer</title>
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <h1>Turtle's Audio Visualizer</h1>
+    <p>Start with uploading an audio file.</p>
+    <div id="filecontrols">
+        <input type="file" id="file" accept="audio/*">
+        <audio id="audio" controls></audio>
+    </div>
+        <canvas id="canvas" width="800" height="300"></canvas>
+    
 
     <script>
-        // javascript goes here later!
+        const file = document.getElementById("file");
+        const audio = document.getElementById("audio");
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+
+        file.onchange = () => {
+            if (!file.files.length) return;
+            audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+        };
     </script>
 </body>
 </html>
