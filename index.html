@@ -60,32 +60,50 @@
     function draw() {
         analyzer.getByteFrequencyData(data);
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ghost.clearRect(0, 0, ghostCanvas.width, ghostCanvas.height);
         ctx.fillStyle = "#00FF00";
-        ghost.fillStyle = "rgba(0, 255, 0, 0.1)";
+        ghost.fillStyle = "#FFFFFF";
 
         const barWidth = canvas.width / data.length; // define a bar width
+        const now = Date.now();
 
         for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
             const height = (data[i] / 255) * canvas.height;
 
-            ghost.fillRect(
-                i * barWidth,
-                canvas.height - height,
-                barWidth - 1,
-                ghostBars[i].height
-            );
-            
             ctx.fillRect(
                 i * barWidth,
                 canvas.height - height,
                 barWidth - 1,
                 height
             );
-        }
-        requestAnimationFrame(draw)
-    }
 
+            if (!ghostBars[i]) ghostBars[i] = [];
+            ghostBars[i].push({height: height,time: now });
+
+            for (let j = ghostBars[i].length -1; j>=0; j--) {
+                const old = ghostBars[i][j];
+                const age = now - old.time;
+
+                if (age > 1000) {
+                    ghostBars[i].splice(j,1)
+                    continue;
+                }
+
+                ghost.globalAlpha = 0.01 * (1 - age/1000);
+            
+                ghost.fillRect(
+                    i * barWidth,
+                    ghostCanvas.height - old.height,
+                    barWidth - 1,
+                    old.height
+                );
+            }
+        }
+
+        ghost.globalAlpha = 1;
+        requestAnimationFrame(draw);
+    }
     </script>
 </body>
 </html>
