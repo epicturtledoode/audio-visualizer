@@ -13,14 +13,19 @@
         <input type="file" id="file" accept="audio/*">
         <audio id="audio" controls></audio>
     </div>
-        <canvas id="canvas" width="800" height="300"></canvas>
+    <div id="canvasContainer">
+        <canvas id="canvas" width="900" height="350"></canvas>
+        <canvas id="ghostCanvas" width="900" height="350"></canvas>
+    </div>
     
 
     <script>
         const file = document.getElementById("file");
         const audio = document.getElementById("audio");
         const canvas = document.getElementById("canvas");
-        const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+        const ghostCanvas = document.getElementById("ghostCanvas");
+        const ctx = canvas.getContext("2d");
+        const ghost = ghostCanvas.getContext("2d");
 
         file.onchange = () => {
             if (!file.files.length) return;
@@ -30,6 +35,7 @@
         let audioCtx;
         let analyzer;
         let data;
+        let ghostBars = []
 
         audio.onplay = () => { // upon playing the song
             if (!audioCtx) {
@@ -51,23 +57,31 @@
             audioCtx.resume();
         };
 
-    function draw() { // define a function called 'draw'
+    function draw() {
         analyzer.getByteFrequencyData(data);
 
         ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
-        ctx.fillStyle = "#0bfc03";
+        ctx.fillStyle = "#00FF00";
+        ghost.fillStyle = "rgba(0, 255, 0, 0.1)";
 
         const barWidth = canvas.width / data.length; // define a bar width
 
         for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-            const height = data[i];
+            const height = (data[i] / 255) * canvas.height;
+
+            ghost.fillRect(
+                i * barWidth,
+                canvas.height - height,
+                barWidth - 1,
+                ghostBars[i].height
+            );
             
             ctx.fillRect(
                 i * barWidth,
                 canvas.height - height,
                 barWidth - 1,
                 height
-            ); // create one bar!
+            );
         }
         requestAnimationFrame(draw)
     }

@@ -14,6 +14,11 @@
     box-sizing: border-box;
 }
 
+::selection {
+    background-color: #00FF00;
+    color: black;
+}
+
 h1 {
     font-family: 'IBM Plex Mono', sans-serif;
 }
@@ -26,7 +31,7 @@ body {
 }
 
 #audio {
-    border: 1px solid white;
+    border: 1px solid aliceblue;
 }
 
 #filecontrols {
@@ -34,4 +39,41 @@ body {
     justify-content: center;
     align-items: center;
     gap: 10px;
+}
+
+
+#file {
+    font-family: 'IBM Plex Mono', serif;
+}
+
+#file::file-selector-button {
+    height: 100%;
+    outline-offset: -1px;
+    border-radius: 5px;
+    border: 2px solid aliceblue;
+}
+
+#file::file-selector-button:hover,#file::file-selector-button:active {
+    border: 2px solid #00FF00;
+    border-radius: 5px;
+}
+
+#canvasContainer {
+    position: relative;
+    margin-top: 3vh;
+    margin-left: 10%;
+    margin-right: 10%;
+}
+
+#canvas, #ghostCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1vh;
+    border: 1px solid #00FF00;
+}
+
+#ghostCanvas {
+    pointer-events: none;
 }
