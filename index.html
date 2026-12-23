@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="preload" href="/fonts/IBMPlexSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/IBMPlexSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <title>Audio Visualizer</title>
 </head>
@@ -90,7 +91,7 @@
                     continue;
                 }
 
-                ghost.globalAlpha = 0.01 * (1 - age/1000);
+                ghost.globalAlpha = 0.02 * (1 - age/1000);
             
                 ghost.fillRect(
                     i * barWidth,
